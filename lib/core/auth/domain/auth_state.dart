@@ -1,5 +1,6 @@
-import 'package:ds_ver2/app/common/build_packages.dart';
-import 'package:ds_ver2/features/login/private_data.dart';
+import 'package:ds_ver2/core/user/public.dart';
+
+import '_index.dart';
 part 'auth_state.freezed.dart';
 
 @freezed

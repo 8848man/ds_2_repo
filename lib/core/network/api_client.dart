@@ -1,4 +1,4 @@
-import 'package:dio/dio.dart';
+import '_index.dart';
 
 abstract class ApiClient {
   Future<Response<dynamic>> get(String path, {Map<String, dynamic>? query});
@@ -20,7 +20,7 @@ class DioApiClient implements ApiClient {
       dio.post(path, data: data, queryParameters: query);
 }
 
-final defaultDio = Dio(
+final Dio defaultDio = Dio(
   BaseOptions(
     baseUrl: 'https://mvpdsapi.dailyschool.co.kr/',
     connectTimeout: const Duration(seconds: 10),

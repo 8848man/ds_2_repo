@@ -1,6 +1,6 @@
-import 'package:ds_ver2/features/login/private_data.dart';
+import '../_index.dart';
 
-abstract class AuthRepository {
+abstract class IAuthRepository {
   Future<User> login({required String id, required String password});
   Future<void> logout();
 }

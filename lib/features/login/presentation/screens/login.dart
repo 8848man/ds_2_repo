@@ -1,6 +1,4 @@
-import 'package:ds_ver2/features/login/private_domain.dart';
-import 'package:ds_ver2/app/common/packages.dart';
-import 'package:ds_ver2/features/login/presentation/controllers/auth_controller.dart';
+import '../_index.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -26,7 +24,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final state = ref.watch(authControllerProvider);
+    final LoginState state = ref.watch(loginPageControllerProvider);
+    final LoginPageController notifier =
+        ref.read(loginPageControllerProvider.notifier);
 
     ref.listen<AuthState>(authControllerProvider, (prev, next) {
       if (next is AuthAuthed) {
@@ -41,29 +41,43 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             TextField(
-                controller: id,
-                decoration: const InputDecoration(labelText: 'Phone')),
+              controller: id,
+              decoration: InputDecoration(
+                labelText: 'email',
+                errorText: state.idErrTxt.isNotEmpty
+                    ? state.idErrTxt
+                    : null, // 에러가 있으면 표시
+              ),
+            ),
             const SizedBox(height: 8),
             TextField(
-                controller: pw,
-                decoration: const InputDecoration(labelText: 'Employee ID')),
+              controller: pw,
+              decoration: InputDecoration(
+                labelText: 'password',
+                errorText: state.pwdErrTxt.isNotEmpty
+                    ? state.pwdErrTxt
+                    : null, // 에러가 있으면 표시
+              ),
+            ),
             const SizedBox(height: 16),
-            switch (state) {
-              AuthLoading() => const Center(child: CircularProgressIndicator()),
-              AuthError(:final message) =>
-                Text(message, style: const TextStyle(color: Colors.red)),
-              _ => ElevatedButton(
-                  onPressed: () async {
-                    await ref
-                        .read(authControllerProvider.notifier)
-                        .login(id: id.text, pw: pw.text);
-                  },
-                  child: const Text('Login'),
-                ),
-            },
+            ElevatedButton(
+              onPressed: () {
+                notifier.login(id: id.text, pw: pw.text);
+              },
+              child: Center(child: loginButtonContents(state)),
+            ),
+            ElevatedButton(
+              onPressed: () {},
+              child: Center(child: Text('회원가입!')),
+            ),
           ],
         ),
       ),
     );
+  }
+
+  Widget loginButtonContents(LoginState state) {
+    if (state.isLoading) return CircularProgressIndicator();
+    return Text('로그인!');
   }
 }

@@ -1,7 +1,6 @@
-import 'package:ds_ver2/core/network/api_client.dart';
-import 'package:ds_ver2/features/login/private_data.dart';
+import '../_index.dart';
 
-class AuthRepositoryImpl implements AuthRepository {
+class AuthRepositoryImpl implements IAuthRepository {
   final ApiClient api;
   AuthRepositoryImpl(this.api);
 
