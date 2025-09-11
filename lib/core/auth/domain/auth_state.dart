@@ -1,5 +1,3 @@
-import 'package:ds_ver2/core/user/public.dart';
-
 import '_index.dart';
 part 'auth_state.freezed.dart';
 

@@ -18,6 +18,7 @@ class LoginPageController extends _$LoginPageController {
 
       final authController = ref.read(authControllerProvider.notifier);
       await authController.setUser(user);
+      ref.read(appRouterProvider).goNamed('/dashboard');
     } catch (e) {
       state =
           state.copyWith(idErrTxt: EMAIL_ERROR_TEXT, pwdErrTxt: PWD_ERROR_TEXT);

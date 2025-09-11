@@ -1,7 +1,7 @@
 // lib/app/app.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'app_router.dart';
+import 'router/app_router.dart';
 
 class App extends ConsumerWidget {
   const App({super.key});
