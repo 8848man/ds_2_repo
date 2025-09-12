@@ -1,7 +1,5 @@
 abstract class EmailVerificationRepository {
-  Future<void> sendVerificationEmail({required String email}) async {}
+  Future<void> sendVerificationEmail({required String email});
   Future<bool> verifyCode(
-      {required String email, required String verificationCode}) async {
-    return false;
-  }
+      {required String email, required String verificationCode});
 }

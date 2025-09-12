@@ -1,3 +1,3 @@
 abstract class SendEmailVerificationUsecase {
-  Future<void> exicute(String email) async {}
+  Future<void> exicute(String email);
 }

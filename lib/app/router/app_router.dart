@@ -1,3 +1,5 @@
+import 'package:ds_ver2/features/sign_up/presentation/screen/sign_up.dart';
+
 import './_index.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
@@ -22,6 +24,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     routes: [
       ShellRoute(
         builder: (context, state, child) {
+          print('test002');
           return AuthScaffold(child: child);
         },
         routes: [
@@ -29,6 +32,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             path: RouterPath.login.path,
             name: RouterPath.login.name,
             builder: (_, __) => const LoginScreen(),
+          ),
+          GoRoute(
+            path: RouterPath.signUp.path,
+            name: RouterPath.signUp.name,
+            builder: (_, __) => const SignUpScreen(),
           ),
         ],
       ),
@@ -65,6 +73,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
 // 로그인 없이 접근 가능한 경로들 (화이트리스트)
 const _publicPaths = [
   '/login',
-  '/signup',
+  '/signUp',
   '/forgot-password',
 ];

@@ -20,9 +20,9 @@ class EmailVerificationRepositoryImpl implements EmailVerificationRepository {
   Future<bool> verifyCode(
       {required String email, required String verificationCode}) async {
     try {
-      final res = await api.post(
+      final res = await api.get(
         'members/sign-up/email-verification',
-        data: {'email': email, 'verificationCode': verificationCode},
+        query: {'email': email, 'verificationCode': verificationCode},
       );
 
       return res.data['result'] == true;

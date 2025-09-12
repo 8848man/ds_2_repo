@@ -4,8 +4,9 @@ enum RouterPath {
   profile('profile', '/profile'),
 
   login('login', '/login'),
-  dashboard('dashboard', '/dashboard'),
+  signUp('sginUp', '/signUp'),
 
+  dashboard('dashboard', '/dashboard'),
   lesson('classes', '/classes'),
   life('life', '/life'),
   statistics('statistics', '/statistics');

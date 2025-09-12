@@ -1,0 +1,4 @@
+enum SignUpTabState {
+  verify,
+  info,
+}

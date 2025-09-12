@@ -66,7 +66,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             child: Center(child: loginButtonContents(state)),
           ),
           ElevatedButton(
-            onPressed: () {},
+            onPressed: () {
+              print('test001');
+              ref.read(appRouterProvider).goNamed(RouterPath.signUp.name);
+            },
             child: Center(child: Text('회원가입!')),
           ),
         ],
