@@ -1,7 +1,7 @@
 export 'package:ds_ver2/app/router/router_path.dart';
 export 'package:ds_ver2/app/common/packages.dart';
-export 'package:ds_ver2/app/scaffold/auth_scaffold.dart';
-export 'package:ds_ver2/app/scaffold/home_scaffold.dart';
+export 'package:ds_ver2/app/scaffold/scaffolds/auth_scaffold.dart';
+export 'package:ds_ver2/app/scaffold/scaffolds/home_scaffold.dart';
 export 'package:ds_ver2/core/auth/public.dart';
 export 'package:ds_ver2/features/dashboard/public.dart';
 export 'package:go_router/go_router.dart';

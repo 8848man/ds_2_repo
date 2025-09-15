@@ -1,7 +1,4 @@
-import 'package:ds_ver2/app/common/packages.dart';
-import 'package:ds_ver2/app/router/app_router.dart';
-import 'package:ds_ver2/app/scaffold/widgets/ds_drawer/consts/consts.dart';
-import 'package:ds_ver2/app/scaffold/widgets/ds_drawer/models/sidebar_model.dart';
+import '../_index.dart';
 
 class DSDrawer extends ConsumerWidget {
   const DSDrawer({super.key});

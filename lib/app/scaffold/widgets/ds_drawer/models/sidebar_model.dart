@@ -1,4 +1,4 @@
-import 'package:ds_ver2/app/router/router_path.dart';
+import '../_index.dart';
 
 class SidebarModel {
   final String menu;

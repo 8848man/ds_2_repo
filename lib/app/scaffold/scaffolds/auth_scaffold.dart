@@ -1,4 +1,4 @@
-import 'package:ds_ver2/app/common/packages.dart';
+import '../_index.dart';
 
 class AuthScaffold extends ConsumerWidget {
   final Widget child;

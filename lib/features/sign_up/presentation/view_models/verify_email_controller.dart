@@ -10,7 +10,6 @@ class VerifyEmailController extends _$VerifyEmailController {
 
   Future<void> sendVerificationCode(String email) async {
     state = state.copyWith(isSendVCodeLoading: true);
-    print('test001');
     try {
       await ref.read(sendEmailVerificationUsecaseProvider).exicute(email);
     } catch (e) {
@@ -31,9 +30,6 @@ class VerifyEmailController extends _$VerifyEmailController {
       if (result) {
         ref.read(signUpTabProvider.notifier).update((state) => 1);
       }
-
-      // 테스트 라우팅
-      // ref.read(signUpTabProvider.notifier).update((state) => 1);
     } catch (e) {
       print('error occurd when send verification code! $e');
     } finally {

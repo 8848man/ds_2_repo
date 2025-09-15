@@ -30,3 +30,5 @@ export 'package:ds_ver2/features/login/presentation/public.dart'
 
 // consts
 // export 'package:ds_ver2/features/login/presentation/consts/consts.dart';
+
+export 'package:ds_ver2/core/snackbar/public.dart';

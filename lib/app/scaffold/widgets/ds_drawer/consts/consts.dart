@@ -1,5 +1,4 @@
-import 'package:ds_ver2/app/router/router_path.dart';
-import 'package:ds_ver2/app/scaffold/widgets/ds_drawer/models/sidebar_model.dart';
+import '../_index.dart';
 
 const List<SidebarModel> upperSidebarItems = [
   SidebarModel('수업', RouterPath.lesson, ''),

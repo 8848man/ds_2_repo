@@ -6,6 +6,7 @@ import 'package:ds_ver2/features/sign_up/domain/public.dart';
 
 part 'providers.g.dart';
 
+/// data
 @riverpod
 SignUpRepository signUpRepository(Ref ref) {
   final ApiClient api = ref.watch(apiClientProvider);
@@ -13,15 +14,16 @@ SignUpRepository signUpRepository(Ref ref) {
 }
 
 @riverpod
-SignUpUsecase signUpUsecase(Ref ref) {
-  final SignUpRepository repository = ref.watch(signUpRepositoryProvider);
-  return SignUpUsecaseImpl(repository);
-}
-
-@riverpod
 EmailVerificationRepository emailVerificationRepository(Ref ref) {
   final ApiClient api = ref.watch(apiClientProvider);
   return EmailVerificationRepositoryImpl(api);
+}
+
+/// domain
+@riverpod
+SignUpUsecase signUpUsecase(Ref ref) {
+  final SignUpRepository repository = ref.watch(signUpRepositoryProvider);
+  return SignUpUsecaseImpl(repository);
 }
 
 @riverpod
@@ -38,5 +40,6 @@ VerifyCodeUsecase verifyCodeUsecase(Ref ref) {
   return VerifyCodeUsecaseImpl(repository);
 }
 
+/// presentation
 // screen 탭 관리 프로바이더
 final signUpTabProvider = StateProvider<int>((ref) => 0); // 초기 탭 0번

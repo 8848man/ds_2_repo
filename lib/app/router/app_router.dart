@@ -24,7 +24,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     routes: [
       ShellRoute(
         builder: (context, state, child) {
-          print('test002');
           return AuthScaffold(child: child);
         },
         routes: [

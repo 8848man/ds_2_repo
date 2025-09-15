@@ -18,10 +18,12 @@ class LoginPageController extends _$LoginPageController {
 
       final authController = ref.read(authControllerProvider.notifier);
       await authController.setUser(user);
-      ref.read(appRouterProvider).goNamed('/dashboard');
+      ref.read(appRouterProvider).goNamed(RouterPath.dashboard.name);
     } catch (e) {
+      print('error is $e');
       state =
           state.copyWith(idErrTxt: EMAIL_ERROR_TEXT, pwdErrTxt: PWD_ERROR_TEXT);
+      showSnackBar(ref, '로그인 실패!');
     } finally {
       state = state.copyWith(isLoading: false);
     }

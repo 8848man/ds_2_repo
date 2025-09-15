@@ -1,6 +1,4 @@
-import 'package:ds_ver2/app/common/packages.dart';
-import 'package:ds_ver2/app/scaffold/widgets/ds_tabbar/ds_tabbar.dart';
-import 'package:ds_ver2/app/scaffold/widgets/ds_drawer/widgets/drawer.dart';
+import '../_index.dart';
 
 class HomeScaffold extends ConsumerWidget {
   final Widget child;
