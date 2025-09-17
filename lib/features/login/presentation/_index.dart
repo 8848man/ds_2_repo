@@ -3,12 +3,15 @@
 export 'package:ds_ver2/app/common/build_packages.dart';
 export 'package:ds_ver2/app/common/packages.dart';
 
+// router
+export 'package:ds_ver2/app/router/public.dart';
+
 // core - auth
 export 'package:ds_ver2/core/auth/presentation/public.dart';
 export 'package:ds_ver2/core/auth/domain/public.dart';
 
 // core - user
-export 'package:ds_ver2/core/user/user.dart';
+export 'package:ds_ver2/core/auth/domain/entities/user.dart';
 
 // domain
 export 'package:ds_ver2/features/login/domain/public.dart';
@@ -27,3 +30,5 @@ export 'package:ds_ver2/features/login/presentation/public.dart'
 
 // consts
 // export 'package:ds_ver2/features/login/presentation/consts/consts.dart';
+
+export 'package:ds_ver2/core/snackbar/public.dart';

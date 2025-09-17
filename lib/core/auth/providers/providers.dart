@@ -6,8 +6,6 @@ import 'package:ds_ver2/core/auth/domain/public.dart';
 import 'package:ds_ver2/core/auth/presentation/public.dart';
 
 import 'package:ds_ver2/core/network/public.dart';
-import 'package:ds_ver2/core/user/public.dart';
-
 part 'providers.g.dart';
 
 /// Repository
@@ -16,7 +14,7 @@ IAuthRepository authRepository(Ref ref) =>
     AuthRepositoryImpl(ref.watch(apiClientProvider));
 
 /// 읽기 전용 파생 Provider (다른 feature에서 import해 사용)
-@riverpod
+@Riverpod(keepAlive: true)
 User? currentUser(Ref ref) {
   final state = ref.watch(authControllerProvider);
   return switch (state) {

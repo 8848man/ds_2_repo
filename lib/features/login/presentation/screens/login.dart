@@ -28,50 +28,50 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final LoginPageController notifier =
         ref.read(loginPageControllerProvider.notifier);
 
+    // 로그인 되어있을경우 대쉬보드로 리디랙트
     ref.listen<AuthState>(authControllerProvider, (prev, next) {
       if (next is AuthAuthed) {
-        if (mounted) context.go('/dashboard');
+        if (mounted) context.goNamed(RouterPath.dashboard.name);
       }
     });
-    return Scaffold(
-      appBar: AppBar(title: const Text('Login')),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            TextField(
-              controller: id,
-              decoration: InputDecoration(
-                labelText: 'email',
-                errorText: state.idErrTxt.isNotEmpty
-                    ? state.idErrTxt
-                    : null, // 에러가 있으면 표시
-              ),
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextField(
+            controller: id,
+            decoration: InputDecoration(
+              labelText: 'email',
+              errorText: state.idErrTxt.isNotEmpty
+                  ? state.idErrTxt
+                  : null, // 에러가 있으면 표시
             ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: pw,
-              decoration: InputDecoration(
-                labelText: 'password',
-                errorText: state.pwdErrTxt.isNotEmpty
-                    ? state.pwdErrTxt
-                    : null, // 에러가 있으면 표시
-              ),
+          ),
+          const SizedBox(height: 8),
+          TextField(
+            controller: pw,
+            decoration: InputDecoration(
+              labelText: 'password',
+              errorText: state.pwdErrTxt.isNotEmpty
+                  ? state.pwdErrTxt
+                  : null, // 에러가 있으면 표시
             ),
-            const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: () {
-                notifier.login(id: id.text, pw: pw.text);
-              },
-              child: Center(child: loginButtonContents(state)),
-            ),
-            ElevatedButton(
-              onPressed: () {},
-              child: Center(child: Text('회원가입!')),
-            ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 16),
+          ElevatedButton(
+            onPressed: () {
+              notifier.login(id: id.text, pw: pw.text);
+            },
+            child: Center(child: loginButtonContents(state)),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              ref.read(appRouterProvider).goNamed(RouterPath.signUp.name);
+            },
+            child: Center(child: Text('회원가입!')),
+          ),
+        ],
       ),
     );
   }

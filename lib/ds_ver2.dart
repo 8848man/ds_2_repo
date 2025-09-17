@@ -7,4 +7,4 @@ export 'core/network/api_client.dart' show ApiClient, DioApiClient, defaultDio;
 
 // Auth (read-only)
 export 'core/auth/providers/providers.dart' show currentUserProvider;
-export 'core/user/user.dart' show User;
+export 'core/auth/domain/entities/user.dart' show User;
